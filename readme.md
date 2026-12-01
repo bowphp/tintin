@@ -7,7 +7,7 @@
     <a href="https://bowphp.com/docs/views/#introduction-tintin" title="docs"><img src="https://img.shields.io/badge/docs-read%20docs-blue.svg?style=flat-square"/></a>
     <a href="https://packagist.org/packages/bowphp/tintin" title="version"><img src="https://img.shields.io/packagist/v/bowphp/tintin.svg?style=flat-square"/></a>
     <a href="https://github.com/bowphp/tintin/blob/master/LICENSE" title="license"><img src="https://img.shields.io/github/license/mashape/apistatus.svg?style=flat-square"/></a>
-    <a href="https://travis-ci.org/bowphp/tintin" title="Travis branch"><img src="https://img.shields.io/travis/bowphp/tintin/master.svg?style=flat-square"/></a>
+    <a href="https://github.com/bowphp/tintin/actions/workflows/tests.yml" title=" branch"><img src="https://github.com/bowphp/tintin/actions/workflows/tests.yml/badge.svg"/></a>
 </p>
 
 It's a very simplest php template for big project. For install it, you must use `composer` (PHP package manager) like this.
