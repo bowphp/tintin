@@ -8,6 +8,7 @@
     - [Ajouter un commentaire](#ajouter-un-commentaire)
   - [La directive %verbatim](#la-directive-verbatim)
   - [les directives `%if`](#les-directives-if)
+  - [La directive `%switch`](#la-directive-switch)
   - [Les directives `%loop` / `%for` / `%while`](#les-directives-loop--for--while)
     - [L'utilisation de `%loop`](#lutilisation-de-loop)
     - [Les sucres syntaxiques `%jump` et `%stop`](#les-sucres-syntaxiques-jump-et-stop)
@@ -188,7 +189,7 @@ Pour faire simple, voici un exemple:
 ```t
 %unless ($user->isAdmin())
   // do something else
-$endunless
+%endunless
 ```
 
 En plus des directives conditionnelles déjà discutées, les directives `%isset`, `%empty`, `%notempty` peuvent être utilisées comme raccourcis pratiques pour leurs fonctions PHP respectives :
@@ -208,6 +209,39 @@ En plus des directives conditionnelles déjà discutées, les directives `%isset
 ```
 
 > Vous pouvez ajouter `%else` pour effectuer une action contraire
+
+## La directive `%switch`
+
+Quand une valeur peut prendre plusieurs formes connues, un `%switch` se lit mieux qu'une suite de `%elseif`. On le construit avec les directives `%switch`, `%case`, `%default` et `%endswitch`, qui fonctionnent comme le `switch` de PHP :
+
+```t
+%switch($order->status)
+  %case("paid")
+    <span class="badge green">Payée</span>
+    %stop
+  %case("refunded")
+    <span class="badge grey">Remboursée</span>
+    %stop
+  %default
+    <span class="badge orange">En attente</span>
+%endswitch
+```
+
+Terminez chaque cas par `%stop` (compilé en `break` PHP). Sans lui, le cas suivant s'exécute aussi, comme en PHP :
+
+```t
+%switch($plan)
+  %case("pro")
+    <li>Support prioritaire</li>
+  %case("starter")
+    <li>Support par e-mail</li>
+    %stop
+%endswitch
+```
+
+Avec ce template, le plan `pro` affiche les deux lignes et le plan `starter` seulement la seconde.
+
+> `%case` accepte n'importe quelle expression PHP entre ses parenthèses, par exemple `%case(Status::PAID)`. Vous pouvez indenter le template librement, et un `%switch` peut se trouver dans un `%loop` ou dans un autre `%switch`.
 
 ## Les directives `%loop` / `%for` / `%while`
 
