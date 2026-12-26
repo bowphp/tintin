@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.2.0 - 2026-12-26
+
+### Highlights
+
+**New `%switch` directive**
+
+```t
+%switch($order->status)
+  %case("paid")
+    <span>Paid</span>
+    %stop
+  %default
+    <span>Pending</span>
+%endswitch
+```
+`%stop` ends a case. Without it, the next case runs, as in PHP. You can indent freely, and switches work nested and inside `%loop`.
+
+**Upgrade notes**
+
+- PHP 8.2 or later is now required. Projects on PHP 8.1 stay on 3.1.x.
+- `switch`, `case`, `default` and `endswitch` are reserved, so they can no longer be registered as custom directives.
+
+### What's Changed
+
+* Add %switch directive, drop PHP 8.1 by @papac in https://github.com/bowphp/tintin/pull/95
+
+**Full Changelog**: https://github.com/bowphp/tintin/compare/3.1.20...3.2.0
+
 ## 3.1.8 - 2026-10-03
 
 ### What's Changed
@@ -13,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Full Changelog**: https://github.com/bowphp/tintin/compare/3.1.7...3.1.8
 
-## [Unreleased]
+## \[Unreleased\]
 
 ### Added
 
