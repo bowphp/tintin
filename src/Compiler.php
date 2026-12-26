@@ -18,6 +18,7 @@ class Compiler
     use Lexique\CompileJson;
     use Lexique\CompileClass;
     use Lexique\CompileMacro;
+    use Lexique\CompileSwitch;
 
     /**
      * The echo tags
@@ -43,6 +44,7 @@ class Compiler
         'RawPhp',
         'EchoStack',
         'IfStack',
+        'SwitchStack',
         'LoopStack',
         'ExtendsStack',
         'HelpersStack',
@@ -106,6 +108,10 @@ class Compiler
         'method',
         'service',
         'trans',
+        'switch',
+        'case',
+        'default',
+        'endswitch',
     ];
 
     /**
@@ -198,6 +204,7 @@ class Compiler
         $data = $this->compileVerbatim($data);
         $data = $this->compileComments($data);
         $data = $this->collapseMultilineDirectives($data);
+        $data = $this->joinSwitchWithFirstCase($data);
         $this->scanLoopEmpty($data);
 
         $data = preg_split('/\n|\r\n/', $data);

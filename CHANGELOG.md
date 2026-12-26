@@ -17,7 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+* Add the `%switch` / `%case` / `%default` / `%endswitch` directives, compiled to PHP's alternative `switch` syntax. End a case with `%stop` (`break`); without it the next case runs, as in PHP. The first `%case` or `%default` is merged into the switch tag, so indentation between `%switch` and the first case does not break PHP. Switches can be nested and placed inside loops. The four names are reserved and cannot be registered as custom directives.
 * Add the `%empty` loop branch: a bare `%empty` (no parentheses) between `%loop` and `%endloop` renders its content when the iterable is empty, like Blade's `@forelse` / `@empty`. `%empty($x)` with parentheses remains the conditional helper. Nested loops each get their own empty flag, and a `%loop` without `%empty` still compiles to a plain `foreach`.
+
+### Changed
+
+* Require PHP 8.2 or later: PHP 8.1 is no longer supported or tested in CI.
 
 ### Fixed
 

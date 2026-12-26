@@ -8,6 +8,7 @@
     - [Add a comment](#add-a-comment)
   - [The %verbatim directive](#the-verbatim-directive)
   - [The `%if` directives](#the-if-directives)
+  - [The `%switch` directive](#the-switch-directive)
   - [The `%loop` / `%for` / `%while` directives](#the-loop--for--while-directives)
     - [Using `%loop`](#using-loop)
     - [Syntactic sugars `%jump` and `%stop`](#syntactic-sugars-jump-and-stop)
@@ -188,7 +189,7 @@ To make it simple, here is an example:
 ```t
 %unless ($user->isAdmin())
   // do something else
-$endunless
+%endunless
 ```
 
 In addition to the conditional directives already discussed, the `%isset`, `%empty`, `%notempty` directives can be used as convenient shortcuts for their respective PHP functions:
@@ -208,6 +209,39 @@ In addition to the conditional directives already discussed, the `%isset`, `%emp
 ```
 
 > You can add `%else` to perform an opposite action
+
+## The `%switch` directive
+
+When one value can take several known forms, a `%switch` reads better than a chain of `%elseif`. You build it with the `%switch`, `%case`, `%default` and `%endswitch` directives, which work like PHP's `switch`:
+
+```t
+%switch($order->status)
+  %case("paid")
+    <span class="badge green">Paid</span>
+    %stop
+  %case("refunded")
+    <span class="badge grey">Refunded</span>
+    %stop
+  %default
+    <span class="badge orange">Pending</span>
+%endswitch
+```
+
+End each case with `%stop` (it compiles to PHP's `break`). Without it, the next case runs too, as in PHP:
+
+```t
+%switch($plan)
+  %case("pro")
+    <li>Priority support</li>
+  %case("starter")
+    <li>Email support</li>
+    %stop
+%endswitch
+```
+
+With this template, the `pro` plan shows both lines and the `starter` plan shows only the second.
+
+> `%case` takes any PHP expression in its parentheses, for example `%case(Status::PAID)`. You can indent the template freely, and a `%switch` can sit inside a `%loop` or another `%switch`.
 
 ## The `%loop` / `%for` / `%while` directives
 
